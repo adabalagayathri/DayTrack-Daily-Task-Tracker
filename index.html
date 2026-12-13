@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DayTrack - Daily Task Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>DayTrack ✨</h1>
+                <p>Your daily progress, one task at a time.</p>
+            </div>
+
+            <button id="themeToggle">🌙 Dark Mode</button>
+
+        </div>
+
+        <h3 id="todayDate"></h3>
+
+    </header>
+
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-navigation">
+
+        <button class="nav-btn active" data-page="progressPage">
+            📊 Progress
+        </button>
+
+        <button class="nav-btn" data-page="activityPage">
+            📅 Activity
+        </button>
+
+        <button class="nav-btn" data-page="workspacePage">
+            📝 My Workspace
+        </button>
+
+        <button class="nav-btn" data-page="focusPage">
+            ⏰Focus Zone
+        </button>
+
+    </nav>
+
+
+    <main class="main-container">
+
+        <!-- PAGE 1: PROGRESS -->
+        <section id="progressPage" class="page active">
+
+            <section class="progress-section">
+
+                <!-- DAILY PROGRESS -->
+                <div class="dashboard progress-card">
+
+                    <h2>📊 Daily Progress</h2>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+                            <h2 id="totalTasks">0</h2>
+                            <p>Total Tasks</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h2 id="completedTasks">0</h2>
+                            <p>Completed</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h2 id="progress">0%</h2>
+                            <p>Progress</p>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="dailyProgressBar"></div>
+                    </div>
+
+                    <p class="progress-caption">
+                        🔥 Track your daily progress!
+                    </p>
+
+                </div>
+
+
+                <!-- WEEKLY PROGRESS -->
+                <div class="weekly-container progress-card">
+
+                    <h2>📈 Weekly Progress</h2>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+                            <h2 id="weeklyTotal">0</h2>
+                            <p>Total Tasks</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h2 id="weeklyCompleted">0</h2>
+                            <p>Completed</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h2 id="weeklyProgress">0%</h2>
+                            <p>Progress</p>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="weeklyProgressBar"></div>
+                    </div>
+
+                    <p class="progress-caption">
+                        🎯 Track your weekly progress!
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- PAGE 2: ACTIVITY -->
+        <section id="activityPage" class="page">
+
+            <section class="activity-section">
+
+                <!-- ACTIVITY CALENDAR -->
+                <div class="calendar-container">
+
+                    <h2>📅 My Activity Calendar</h2>
+
+                    <div class="calendar-header">
+
+                        <button id="prevMonth">❮</button>
+
+                        <h3 id="monthYear"></h3>
+
+                        <button id="nextMonth">❯</button>
+
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                    <p id="calendarMessage">
+                        Green dates indicate completed tasks.
+                    </p>
+
+                </div>
+
+
+                <!-- DAILY STREAK -->
+                <div class="streak-container">
+
+                    <h2>🔥 My Daily Streak</h2>
+
+                    <div class="stat-card">
+
+                        <h2 id="streakCount">0 Days 🔥</h2>
+
+                        <p>Current Streak</p>
+
+                    </div>
+
+                    <p id="streakMessage">
+                        Complete at least one task every day!
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- PAGE 3: MY WORKSPACE -->
+        <section id="workspacePage" class="page">
+
+            <section class="workspace-section">
+
+                <!-- DAILY TASKS -->
+                <div class="task-container">
+
+                    <h2>📝 My Daily Tasks</h2>
+
+                    <!-- TASK INPUT -->
+                    <div class="task-input">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Enter your task"
+                        >
+
+                        <select id="taskPriority">
+
+                            <option value="High">High Priority</option>
+
+                            <option value="Medium" selected>
+                                Medium Priority
+                            </option>
+
+                            <option value="Low">Low Priority</option>
+
+                        </select>
+
+                        <!-- TASK CATEGORY -->
+                        <select id="taskCategory">
+
+                            <option value="College">College</option>
+
+                            <option value="Personal" selected>Personal</option>
+
+                            <option value="Work">Work</option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                        <!-- REMINDER DATE AND TIME -->
+                        <div class="reminder-input">
+
+                            <div>
+
+                                <label for="taskDate">
+                                    📅 Reminder Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="taskDate"
+                                >
+
+                            </div>
+
+                            <div>
+
+                                <label for="taskTime">
+                                    ⏰ Reminder Time
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="taskTime"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button id="addTaskBtn">
+                            ＋ Add Task
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTER AND SORT -->
+                    <div class="filter-section">
+
+                        <div>
+
+                            <label for="taskFilter">
+                                Filter Tasks
+                            </label>
+
+                            <select id="taskFilter">
+
+                                <option value="all">All Tasks</option>
+                                <option value="pending">Pending Tasks</option>
+                                <option value="completed">Completed Tasks</option>
+                                <option value="High">High Priority</option>
+                                <option value="Medium">Medium Priority</option>
+                                <option value="Low">Low Priority</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- CATEGORY FILTER -->
+                        <div>
+
+                            <label for="categoryFilter">
+                                Filter by Category
+                            </label>
+
+                            <select id="categoryFilter">
+
+                                <option value="all">All Categories</option>
+                                <option value="College">College</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="taskSort">
+                                Sort Tasks
+                            </label>
+
+                            <select id="taskSort">
+
+                                <option value="recent">
+                                    Recently Added
+                                </option>
+
+                                <option value="priority">
+                                    Priority Order
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEARCH TASKS -->
+                    <div class="search-section">
+
+                        <input
+                            type="text"
+                            id="searchTask"
+                            placeholder="🔍 Search your tasks..."
+                        >
+
+                    </div>
+
+
+                    <!-- EXPORT TASKS -->
+                    <button id="exportBtn">
+                        📥 Export Tasks
+                    </button>
+
+
+                    <!-- TASK LIST -->
+                    <ul id="taskList"></ul>
+
+
+                    <!-- UPCOMING REMINDERS -->
+                    <section class="upcoming-section">
+
+                        <h2>🔔 Upcoming Reminders</h2>
+
+                        <div id="upcomingReminders">
+
+                            <p>No upcoming reminders yet!</p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COMPLETION CELEBRATION -->
+                    <div
+                        id="celebrationMessage"
+                        class="celebration-message">
+                    </div>
+
+                </div>
+
+
+                <!-- DAILY NOTES -->
+                <div class="notes-container">
+
+                    <h2>🗒️ My Daily Notes</h2>
+
+                    <textarea
+                        id="dailyNotes"
+                        placeholder="What did you learn today?"
+                        rows="10"
+                    ></textarea>
+
+                    <button id="saveNotesBtn">
+                        💾 Save Notes
+                    </button>
+
+                    <p id="notesMessage"></p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- PAGE 4: FOCUS ZONE -->
+        <section id="focusPage" class="page">
+
+            <section class="focus-section">
+
+                <!-- POMODORO FOCUS TIMER -->
+                <div class="pomodoro-container">
+
+                    <h2>Pomodoro Focus Timer</h2>
+
+                    <!-- CUSTOM TIMER SETTINGS -->
+                    <div class="custom-timer-settings">
+
+                        <h3>⚙️ Customize Timer</h3>
+
+                        <div class="timer-input-group">
+
+                            <label for="customFocusTime">
+                                Focus Time (minutes)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="customFocusTime"
+                                min="1"
+                                max="180"
+                                value="25"
+                            >
+
+                        </div>
+
+                        <div class="timer-input-group">
+
+                            <label for="customBreakTime">
+                                Break Time (minutes)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="customBreakTime"
+                                min="1"
+                                max="60"
+                                value="5"
+                            >
+
+                        </div>
+
+                        <button id="applyTimerSettingsBtn">
+                            Apply Settings
+                        </button>
+
+                        <p id="timerSettingsMessage"></p>
+
+                    </div>
+
+
+                    <!-- TIMER DISPLAY -->
+                    <div class="timer-display">
+
+                        <h1 id="timerDisplay">25:00</h1>
+
+                        <p id="timerStatus">
+                            Ready to Focus!
+                        </p>
+
+                    </div>
+
+
+                    <!-- TIMER CONTROLS -->
+                    <div class="timer-buttons">
+
+                        <button id="startTimerBtn">
+                            ▶ Start
+                        </button>
+
+                        <button id="pauseTimerBtn">
+                            ⏸ Pause
+                        </button>
+
+                        <button id="resetTimerBtn">
+                            ↻ Reset
+                        </button>
+
+                    </div>
+
+
+                    <!-- TIMER MODES -->
+                    <div class="session-buttons">
+
+                        <button id="focusModeBtn" class="active">
+                            🎯 Focus (25 min)
+                        </button>
+
+                        <button id="breakModeBtn">
+                            ☕ Break (5 min)
+                        </button>
+
+                    </div>
+
+
+                    <!-- COMPLETED SESSIONS -->
+                    <div class="session-summary">
+
+                        <h3>🏆 Completed Focus Sessions</h3>
+
+                        <h2 id="sessionCount">0</h2>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
