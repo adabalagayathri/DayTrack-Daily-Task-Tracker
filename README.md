@@ -43,13 +43,13 @@ A productivity and daily task management web application designed to help users 
 
 ## Screenshots:
 ### Progress Dashboard
-   ![Progress](Screenshots/progress.png)
+   ![Progress](Screenshots/Progress.png)
 ### Activity Calendar
-![Activity](Screenshots/activity.png)
+![Activity](Screenshots/Activity.png)
 ### My Workspace
-![My Workspace](Screenshots/workspace.png)
+![My Workspace](Screenshots/Workspace.png)
 ### Focus Zone
-![Focus Zone](Screenshots/focus-zone.png)
+![Focus Zone](Screenshots/Focus-Zone.png)
 
 ##  How to Run ?
 1. Clone this repository:
